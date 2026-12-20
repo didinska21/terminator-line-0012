@@ -47,10 +47,12 @@ export function drawHud(ctx, state) {
   }
   drawMinimap(ctx, state, W - 196, 16, 178);
   // Progress pips under minimap
-  ctx.textAlign = 'right'; ctx.fillStyle = '#ffffff'; ctx.font = '800 16px system-ui';
-  ctx.fillText(`RINGS ${progress.rings}/${world.spec.rings}   CRATES ${progress.crates}/${world.spec.crates}`, W - 22, 228);
-  ctx.fillStyle = '#9db4e8'; ctx.font = '600 13px system-ui';
-  ctx.fillText(`feats ${campaign.feats.size}/30 · refits ${campaign.refits.length}/18`, W - 22, 250);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = 'rgba(10,14,38,0.72)'; ctx.beginPath(); ctx.roundRect(W - 252, 202, 234, 54, 10); ctx.fill();
+  ctx.fillStyle = '#ffffff'; ctx.font = '800 16px system-ui';
+  ctx.fillText(`RINGS ${progress.rings}/${world.spec.rings}   CRATES ${progress.crates}/${world.spec.crates}`, W - 34, 228);
+  ctx.fillStyle = '#ffe9a3'; ctx.font = '700 14px system-ui';
+  ctx.fillText(`feats ${campaign.feats.size}/30 · refits ${campaign.refits.length}/18`, W - 34, 250);
   if (banner) {
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(10,14,38,0.78)'; ctx.beginPath(); ctx.roundRect(W / 2 - 320, 132, 640, 52, 14); ctx.fill();
@@ -63,7 +65,7 @@ export function drawHud(ctx, state) {
   else if (flight.airborne && flight.battery < flight.capacity * 0.22) { ctx.fillStyle = '#ffb84d'; ctx.fillText('⚠ BATTERY LOW — dive into dawn or land', W / 2, H - 150); }
   // Controls footer
   ctx.fillStyle = 'rgba(255,255,255,0.82)'; ctx.font = '600 13px system-ui';
-  ctx.fillText('Arrows/WASD pitch+roll · Shift/Ctrl throttle · SPACE drop crate · C cockpit · H hangar · P pause · M mute · drag mouse to steer', W / 2, H - 8);
+  ctx.fillText('Arrows/WASD pitch+roll · Shift/Ctrl throttle · SPACE drop crate · C cockpit · H hangar · P pause · M mute · drag mouse to steer', W / 2, H - 128);
 }
 function drawMinimap(ctx, state, x, y, size) {
   const { flight, world } = state;

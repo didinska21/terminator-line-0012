@@ -19,13 +19,16 @@ function ringAhead(state, dist, dz) {
 export function stageShot(name, state) {
   const { world, flight, campaign, progress } = state;
   state.mode = 'fly';
+  campaign.feats = new Set(['First light','Ring runner','Shadow shortcut','Dawn dive','Village lifeline','Greased landing','Full battery','Sun chaser','Gold chain x5']);
+  campaign.refits = ['Mirror-polish panels (+charge)','Winglets (+turn)','Crate parachutes x2','Solar keel stripe (+charge)','Dawn compass repeater','Recorder black box Mk II'];
   if (name === 'cockpit') {
     state.camera = 'cockpit';
     world.terminatorX = -500;
-    place(state, RUNWAY.x - Math.sin(RUNWAY.heading) * 720, RUNWAY.y - Math.cos(RUNWAY.heading) * 720, 138, RUNWAY.heading, 44);
+    place(state, RUNWAY.x - Math.sin(RUNWAY.heading) * 520, RUNWAY.y - Math.cos(RUNWAY.heading) * 520, 112, RUNWAY.heading, 44);
     flight.roll = 0.05; flight.battery = 74; flight.chargeRate = 14; flight.sun = 0.86;
     world.rings.forEach(r => { r.done = true; });
     progress.rings = world.spec.rings; progress.crates = world.spec.crates;
+    campaign.sortie = 7;
     state.banner = 'FINAL — PAPI two white, two red';
   } else if (name === 'shadow') {
     state.camera = 'chase';
@@ -37,16 +40,18 @@ export function stageShot(name, state) {
     world.villages[0].needsCrate = true; world.villages[0].served = false;
     ringAhead(state, 560, 54);
     progress.rings = 2; progress.crates = 0;
+    campaign.sortie = 5;
     state.banner = 'SHADOW SHORTCUT — battery is the toll';
   } else if (name === 'landing') {
     state.camera = 'chase';
     world.terminatorX = -350;
-    place(state, RUNWAY.x - Math.sin(RUNWAY.heading) * 640, RUNWAY.y - Math.cos(RUNWAY.heading) * 640, 168, RUNWAY.heading, 43);
+    place(state, RUNWAY.x - Math.sin(RUNWAY.heading) * 150, RUNWAY.y - Math.cos(RUNWAY.heading) * 150, 140, RUNWAY.heading, 41);
     world.rings.forEach(r => { r.done = true; });
-    flight.x -= Math.cos(RUNWAY.heading) * 210; flight.y += Math.sin(RUNWAY.heading) * 210;
+    flight.x -= Math.cos(RUNWAY.heading) * 55; flight.y += Math.sin(RUNWAY.heading) * 55;
     flight.roll = 0.03; flight.battery = 61; flight.sun = 0.78; flight.chargeRate = 11;
     progress.rings = world.spec.rings; progress.crates = world.spec.crates;
-    state.banner = 'GREASED — PAPI perfect · recorder saved';
+    campaign.sortie = 11;
+    state.banner = 'TOUCHDOWN — greased it · recorder saved';
   } else {
     // Cover: chase view straddling the diagonal — nose in dawn gold, tail in indigo,
     // gold ring ahead, lit runway beyond, villages and turbines either side.
@@ -63,7 +68,7 @@ export function stageShot(name, state) {
     world.turbines[1].x = flight.x - 860; world.turbines[1].y = flight.y + 980;
     world.turbines[2].x = flight.x + 420; world.turbines[2].y = flight.y + 1350;
     progress.rings = 2; progress.crates = 1;
-    campaign.score = 1240;
+    campaign.score = 1240; campaign.sortie = 4;
     state.banner = 'RING 3/4  +215 — dawn is fuel';
   }
   state.bannerUntil = performance.now() + 60000;

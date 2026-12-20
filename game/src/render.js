@@ -121,27 +121,31 @@ function runwayCorners() {
 }
 function drawRunway(ctx, world, project, time) {
   const h = terrainHeight(RUNWAY.x, RUNWAY.y) + 16;
-  const corners = runwayCorners().map(c => project(c.x, c.y, h));
-  poly(ctx, corners, '#232936');
-  if (corners.every(Boolean)) {
-    ctx.strokeStyle = '#f5f2e4'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(corners[0].x, corners[0].y); corners.slice(1).forEach(c => ctx.lineTo(c.x, c.y)); ctx.closePath(); ctx.stroke();
-  }
   const sh = Math.sin(RUNWAY.heading), ch = Math.cos(RUNWAY.heading);
+  const at = (along, across) => project(RUNWAY.x + along * sh + across * ch, RUNWAY.y + along * ch - across * sh, h);
+  // Segmented strip so the near end still draws when the camera is over the runway.
+  for (let a = -360; a < 360; a += 45) {
+    const pts = [at(a, -23), at(a + 45, -23), at(a + 45, 23), at(a, 23)];
+    poly(ctx, pts, '#232936');
+    if (pts.every(Boolean)) {
+      ctx.strokeStyle = 'rgba(245,242,228,0.85)'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y);
+      ctx.moveTo(pts[3].x, pts[3].y); ctx.lineTo(pts[2].x, pts[2].y); ctx.stroke();
+    }
+  }
   ctx.fillStyle = '#f5f2e4';
   for (let a = -320; a <= 320; a += 64) {
-    const p = project(RUNWAY.x + a * sh, RUNWAY.y + a * ch, h + 1);
+    const p = at(a, 0);
     if (p) ctx.fillRect(p.x - 3 * p.scale, p.y - 1.5 * p.scale, 6 * p.scale, 3 * p.scale);
   }
-  // Edge lights + PAPI: four lamps, two white two red on the glideslope.
   for (let a = -360; a <= 360; a += 60) for (const side of [-1, 1]) {
-    const p = project(RUNWAY.x + a * sh + side * 30 * ch, RUNWAY.y + a * ch - side * 30 * sh, h + 2);
+    const p = at(a, side * 30);
     if (!p) continue;
     ctx.fillStyle = Math.sin(time * 4 + a) > 0 ? '#ffe9a3' : '#ffb84d';
     ctx.beginPath(); ctx.arc(p.x, p.y, clamp(2.6 * p.scale, 1.4, 5), 0, 7); ctx.fill();
   }
   for (let i = 0; i < 4; i++) {
-    const p = project(RUNWAY.x - 300 * sh + (44 + i * 13) * ch, RUNWAY.y - 300 * ch - (44 + i * 13) * sh, h + 3);
+    const p = at(-300, 44 + i * 13);
     if (!p) continue;
     ctx.fillStyle = i < 2 ? '#ffffff' : '#ff3b30';
     ctx.beginPath(); ctx.arc(p.x, p.y, clamp(3.4 * p.scale, 2, 7), 0, 7); ctx.fill();
