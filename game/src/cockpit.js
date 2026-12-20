@@ -31,10 +31,10 @@ export function drawCockpit(ctx, flight, time) {
     { label: 'SUN %', value: Math.round(flight.sun * 100), frac: flight.sun },
   ];
   gauges.forEach((g, i) => {
-    const x = W * (0.115 + i * 0.128);
+    const x = W * (0.098 + i * 0.116);
     drawGauge(ctx, x, cy, r, g, time);
   });
-  drawDamageDiagram(ctx, W * 0.955, cy, r * 0.92, flight);
+  drawDamageDiagram(ctx, W * 0.945, cy, r * 0.8, flight);
   ctx.fillStyle = '#cfe0ff'; ctx.font = '700 15px system-ui'; ctx.textAlign = 'left';
   ctx.fillText(flight.craft.name, 26, panelY + 30);
   ctx.textAlign = 'right';
