@@ -120,7 +120,7 @@ function runwayCorners() {
   }));
 }
 function drawRunway(ctx, world, project, time) {
-  const h = terrainHeight(RUNWAY.x, RUNWAY.y) + 16;
+  const h = terrainHeight(RUNWAY.x, RUNWAY.y) + 7;
   const sh = Math.sin(RUNWAY.heading), ch = Math.cos(RUNWAY.heading);
   const at = (along, across) => project(RUNWAY.x + along * sh + across * ch, RUNWAY.y + along * ch - across * sh, h);
   // Segmented strip so the near end still draws when the camera is over the runway.

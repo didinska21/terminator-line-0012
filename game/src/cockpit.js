@@ -23,7 +23,7 @@ export function drawCockpit(ctx, flight, time) {
   const cy = panelY + (H - panelY) * 0.52, r = (H - panelY) * 0.36;
   const gauges = [
     { label: 'SPEED kt', value: Math.round(flight.speed * 1.94), frac: flight.speed / 96 },
-    { label: 'ALT ft', value: Math.round(flight.z * 3.28), frac: flight.z / 640 },
+    { label: 'ALT AGL', value: Math.max(0, Math.round((flight.z - 40) * 3.28)), frac: flight.z / 640 },
     { label: 'HDG °', value: Math.round(headingDeg(flight)), frac: headingDeg(flight) / 360 },
     { label: flight.chargeRate >= 0 ? 'CHARGING' : 'SHADOW DRAIN', value: Math.round(flight.battery), frac: flight.battery / flight.capacity, hot: true },
     { label: 'VARIO', value: Math.round(flight.sink * 60), frac: clamp(0.5 + flight.sink / 36, 0, 1) },

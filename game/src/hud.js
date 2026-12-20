@@ -1,7 +1,7 @@
 // HUD: altitude / speed / heading big and legible, battery argument in plain words,
 // mission panel, minimap with the terminator line, recorder ticker and warnings.
 import { headingDeg } from './physics.js';
-import { RUNWAY } from './world.js';
+import { RUNWAY, terrainHeight } from './world.js';
 import { clamp } from './random.js';
 
 function panel(ctx, x, y, w, h) {
@@ -24,7 +24,7 @@ export function drawHud(ctx, state) {
   // In cockpit view the lit gauges already carry them, so panels step aside.
   if (camera !== 'cockpit') { panel(ctx, 18, H - 118, 392, 100);
   const cells = [
-    ['ALT', `${Math.round(flight.z * 3.28)} ft`],
+    ['ALT AGL', `${Math.max(0, Math.round((flight.z - terrainHeight(flight.x, flight.y)) * 3.28))} ft`],
     ['SPD', `${Math.round(flight.speed * 1.94)} kt`],
     ['HDG', `${String(Math.round(headingDeg(flight))).padStart(3, '0')}°`],
   ];
@@ -65,7 +65,7 @@ export function drawHud(ctx, state) {
   else if (flight.airborne && flight.battery < flight.capacity * 0.22) { ctx.fillStyle = '#ffb84d'; ctx.fillText('⚠ BATTERY LOW — dive into dawn or land', W / 2, H - 150); }
   // Controls footer
   ctx.fillStyle = 'rgba(255,255,255,0.82)'; ctx.font = '600 13px system-ui';
-  ctx.fillText('Arrows/WASD pitch+roll · Shift/Ctrl throttle · SPACE drop crate · C cockpit · H hangar · P pause · M mute · drag mouse to steer', W / 2, H - 128);
+  if (camera !== 'cockpit') ctx.fillText('Arrows/WASD pitch+roll · Shift/Ctrl throttle · SPACE drop crate · C cockpit · H hangar · P pause · M mute · drag mouse to steer', W / 2, H - 128);
 }
 function drawMinimap(ctx, state, x, y, size) {
   const { flight, world } = state;
