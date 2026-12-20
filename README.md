@@ -48,6 +48,14 @@ Static files only, no network, no build step. `main.ts` (Node 22) copies `game/`
 and `screenshots/` to the output directory and writes the dossier with the kit's
 `vendor/makefun-game.ts`.
 
+## The campaign in numbers
+
+12 sorties across 5 dawns, 4 airframes, 3 winds and 2 sun angles — 1,440
+flights before a single refit. 18 refits, 30 feats, 6-part damage, 7 villages,
+26 wind turbines, one mirror river, and a flight recorder that grades every
+landing. Screenshots: cover crossing the line, lit cockpit on final, shadow
+drain over a dark valley, and the greased landing.
+
 ## Source layout
 
 - `game/src/config.js` — airframes, refits, feats, winds, sun angles, sorties
