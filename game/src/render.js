@@ -122,7 +122,11 @@ function runwayCorners() {
 function drawRunway(ctx, world, project, time) {
   const h = terrainHeight(RUNWAY.x, RUNWAY.y) + 16;
   const corners = runwayCorners().map(c => project(c.x, c.y, h));
-  poly(ctx, corners, '#2e3440');
+  poly(ctx, corners, '#232936');
+  if (corners.every(Boolean)) {
+    ctx.strokeStyle = '#f5f2e4'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(corners[0].x, corners[0].y); corners.slice(1).forEach(c => ctx.lineTo(c.x, c.y)); ctx.closePath(); ctx.stroke();
+  }
   const sh = Math.sin(RUNWAY.heading), ch = Math.cos(RUNWAY.heading);
   ctx.fillStyle = '#f5f2e4';
   for (let a = -320; a <= 320; a += 64) {

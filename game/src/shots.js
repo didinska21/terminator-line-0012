@@ -41,8 +41,9 @@ export function stageShot(name, state) {
   } else if (name === 'landing') {
     state.camera = 'chase';
     world.terminatorX = -350;
-    place(state, RUNWAY.x - Math.sin(RUNWAY.heading) * 430, RUNWAY.y - Math.cos(RUNWAY.heading) * 430, 116, RUNWAY.heading, 43);
+    place(state, RUNWAY.x - Math.sin(RUNWAY.heading) * 640, RUNWAY.y - Math.cos(RUNWAY.heading) * 640, 168, RUNWAY.heading, 43);
     world.rings.forEach(r => { r.done = true; });
+    flight.x -= Math.cos(RUNWAY.heading) * 210; flight.y += Math.sin(RUNWAY.heading) * 210;
     flight.roll = 0.03; flight.battery = 61; flight.sun = 0.78; flight.chargeRate = 11;
     progress.rings = world.spec.rings; progress.crates = world.spec.crates;
     state.banner = 'GREASED — PAPI perfect · recorder saved';
