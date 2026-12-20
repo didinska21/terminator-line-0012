@@ -15,6 +15,16 @@ spends it. Thread gold rings in the light, drop medicine crates to villages stil
 in shadow, take the shadow shortcut when you dare, then land on the lit runway
 before the battery argument is lost.
 
+## How dawn works
+
+The terminator sweeps east all sortie, so the bright side is a moving address.
+Charging is fastest high on the gold side; shadow valleys (the indigo pools on
+the minimap) drain you even at noon, but they are the short way to the villages
+that need crates. Diving into dawn trades altitude for battery; climbing in
+shadow trades battery for a view of where the light went. The HUD says it in
+plain words — `CHARGING +18` or `SHADOW DRAIN -19` — and the minimap draws the
+line itself, night on the left, dawn on the right.
+
 ## Fly it
 
 - Arrows / WASD — pitch and roll · Shift/Ctrl — throttle (mouse wheel too)
